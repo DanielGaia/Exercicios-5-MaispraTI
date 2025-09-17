@@ -1,0 +1,262 @@
+.movie-details {
+  min-height: calc(100vh - 60px);
+  position: relative;
+  background: radial-gradient(circle at top, #0a0a0a 0%, #111 100%);
+  color: #f0f0f0;
+  overflow-x: hidden;
+}
+
+/* Backdrop com efeito de profundidade */
+.backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 400px;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.4) blur(2px);
+  z-index: -1;
+}
+
+.backdrop::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, #0a0a0a);
+}
+
+/* Conteúdo principal */
+.details-content {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botão de voltar */
+.back-button {
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(to right, #333, #444);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: #e50914;
+  transform: scale(1.05);
+}
+
+/* Layout principal */
+.details-main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+/* Poster */
+.poster-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detail-poster {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease;
+}
+
+.detail-poster:hover {
+  transform: scale(1.02);
+}
+
+/* Botão favorito */
+.favorite-large {
+  padding: 1rem;
+  background-color: #222;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+}
+
+.favorite-large.active {
+  background-color: #ffd700;
+  color: #0a0a0a;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+}
+
+/* Informações */
+.info-section h1 {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+  color: #ffdddd;
+}
+
+.tagline {
+  font-style: italic;
+  color: #aaa;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.meta-info {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  color: #ccc;
+  font-size: 1rem;
+}
+
+.meta-info span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.rating {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+/* Gêneros */
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.genre-tag {
+  padding: 0.4rem 1rem;
+  background: linear-gradient(to right, #333, #444);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.genre-tag:hover {
+  background: #e50914;
+}
+
+/* Sinopse */
+.overview {
+  margin-bottom: 2rem;
+}
+
+.overview h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.overview p {
+  line-height: 1.8;
+  color: #ddd;
+  font-size: 1rem;
+}
+
+/* Diretor */
+.director {
+  margin-bottom: 2rem;
+}
+
+.director h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+/* Elenco */
+.cast h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.cast-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cast-member {
+  display: flex;
+  flex-direction: column;
+}
+
+.actor-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.character {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+/* Erro */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  gap: 1rem;
+  text-align: center;
+}
+
+.error-container button {
+  padding: 0.75rem 1.5rem;
+  background-color: #e50914;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.error-container button:hover {
+  background-color: #f40612;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .details-main {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-section {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .info-section h1 {
+    font-size: 2.2rem;
+  }
+}

@@ -1,0 +1,60 @@
+/* Favorites.css */
+.favorites-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.favorites-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.favorites-header h1 {
+  font-size: 2rem;
+}
+
+.back-home {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  background-color: black;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.back-home:hover {
+  background-color: #444;
+}
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.empty-favorites {
+  text-align: center;
+  padding: 3rem;
+}
+
+.empty-favorites p {
+  color: #999;
+  margin-bottom: 2rem;
+}
+
+.browse-link {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  background-color: #e50914;
+  border-radius: 4px;
+  display: inline-block;
+  transition: background-color 0.3s;
+}
+
+.browse-link:hover {
+  background-color: #f40612;
+}
